@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <rect width="180" height="180" rx="40" fill="#10231f"/>
+  <path d="M101 17 45 102h39L70 164l67-94H95l6-53Z" fill="#2dd4bf"/>
+  <text x="90" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="800" fill="#effaf5">SP</text>
+</svg>

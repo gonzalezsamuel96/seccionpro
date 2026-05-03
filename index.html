@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10231f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="SecciónPro" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Calculadora móvil de sección de cable, caída de tensión e intensidad para electricistas."
+    />
+    <title>SecciónPro</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="app-header" aria-label="Cabecera de SecciónPro">
+        <div>
+          <p class="eyebrow">Calculadora para electricistas</p>
+          <h1>SecciónPro</h1>
+          <p class="intro">
+            Calcula sección de cable, caída de tensión e intensidad en líneas
+            monofásicas y trifásicas.
+          </p>
+        </div>
+        <div class="brand-mark" aria-hidden="true">SP</div>
+      </section>
+
+      <section class="workspace">
+        <form class="panel form-panel" id="calculator-form">
+          <div class="panel-heading">
+            <h2>Nuevo cálculo</h2>
+            <button class="ghost-button" type="button" id="reset-button">Limpiar</button>
+          </div>
+
+          <div class="field-group">
+            <label>Entrada de carga</label>
+            <div class="segmented" role="group" aria-label="Tipo de entrada">
+              <input type="radio" id="mode-power" name="inputMode" value="power" checked />
+              <label for="mode-power">Potencia</label>
+              <input type="radio" id="mode-current" name="inputMode" value="current" />
+              <label for="mode-current">Amperios</label>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="field" id="power-field">
+              <label for="power">Potencia</label>
+              <div class="input-with-unit">
+                <input id="power" type="number" min="0" step="0.1" value="7.5" />
+                <span>kW</span>
+              </div>
+            </div>
+            <div class="field hidden" id="current-field">
+              <label for="current">Intensidad</label>
+              <div class="input-with-unit">
+                <input id="current" type="number" min="0" step="0.1" value="32" />
+                <span>A</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cosphi">Cos φ</label>
+              <input id="cosphi" type="number" min="0.1" max="1" step="0.01" value="0.95" />
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="field">
+              <label for="phase">Sistema</label>
+              <select id="phase">
+                <option value="single">Monofásica</option>
+                <option value="three">Trifásica</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="voltage">Voltaje</label>
+              <div class="input-with-unit">
+                <input id="voltage" type="number" min="1" step="1" value="230" />
+                <span>V</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="field">
+              <label for="distance">Distancia</label>
+              <div class="input-with-unit">
+                <input id="distance" type="number" min="0" step="1" value="35" />
+                <span>m</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="drop">Caída máxima</label>
+              <div class="input-with-unit">
+                <input id="drop" type="number" min="0.1" step="0.1" value="3" />
+                <span>%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid two">
+            <div class="field">
+              <label for="material">Material</label>
+              <select id="material">
+                <option value="copper">Cobre</option>
+                <option value="aluminum">Aluminio</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="load-type">Uso</label>
+              <select id="load-type">
+                <option value="general">General</option>
+                <option value="motor">Motor</option>
+                <option value="ev">Coche eléctrico</option>
+                <option value="pump">Bomba</option>
+                <option value="lighting">Iluminación</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary-button" type="submit">Calcular sección</button>
+            <button class="secondary-button" type="button" id="save-button">Guardar cálculo</button>
+          </div>
+        </form>
+
+        <section class="panel result-panel" aria-live="polite">
+          <div class="panel-heading">
+            <h2>Resultado</h2>
+            <span class="status-pill" id="status-pill">Dentro de límite</span>
+          </div>
+
+          <div class="recommendation">
+            <span>Sección recomendada</span>
+            <strong id="recommended-section">10 mm²</strong>
+            <p id="reason">Con esta sección la caída estimada queda por debajo del límite indicado.</p>
+          </div>
+
+          <div class="metrics">
+            <article>
+              <span>Intensidad</span>
+              <strong id="metric-current">34.3 A</strong>
+            </article>
+            <article>
+              <span>Caída estimada</span>
+              <strong id="metric-drop">2.4%</strong>
+            </article>
+            <article>
+              <span>Voltios perdidos</span>
+              <strong id="metric-volts">5.5 V</strong>
+            </article>
+            <article>
+              <span>Sección mínima</span>
+              <strong id="metric-min-section">8.1 mm²</strong>
+            </article>
+          </div>
+
+          <div class="comparison">
+            <h3>Comparativa mono/trifásica</h3>
+            <div class="comparison-row">
+              <span>Monofásica 230 V</span>
+              <strong id="single-summary">34.3 A</strong>
+            </div>
+            <div class="comparison-row">
+              <span>Trifásica 400 V</span>
+              <strong id="three-summary">11.4 A/fase</strong>
+            </div>
+            <p id="phase-advice">
+              Para cargas altas o distancias largas, trifásica suele reducir intensidad y caída de tensión.
+            </p>
+          </div>
+
+          <div class="notice">
+            Cálculo orientativo. Verifica siempre método de instalación, temperatura,
+            agrupamiento, protecciones y normativa aplicable.
+          </div>
+        </section>
+      </section>
+
+      <section class="panel history-panel" aria-label="Historial de cálculos">
+        <div class="panel-heading">
+          <h2>Historial</h2>
+          <button class="ghost-button" type="button" id="clear-history-button">Borrar</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <p class="empty-history">Aún no hay cálculos guardados.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
