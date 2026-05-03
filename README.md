@@ -24,18 +24,3 @@ Luego abre:
 ```text
 http://localhost:4173/index.html
 ```
-
-## Publicar en GitHub Pages
-
-1. Crea un repositorio en GitHub llamado `seccionpro`.
-2. Sube estos archivos al repositorio.
-3. En GitHub, entra en `Settings > Pages`.
-4. En `Build and deployment`, selecciona `Deploy from a branch`.
-5. Elige la rama `main` y la carpeta `/root`.
-6. Guarda los cambios.
-
-El enlace quedara parecido a:
-
-```text
-https://TU-USUARIO.github.io/seccionpro/
-```
